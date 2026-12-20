@@ -26,3 +26,12 @@ Hourly analysis of all-India electricity demand using Python.
 
 ## Tools
 Python, pandas, matplotlib, Jupyter Notebook
+
+## Demand Forecasting (Next-Hour)
+- Model: Random Forest, trained on 2024 data, tested on Jan-Jun 2025 (4,200 hours)
+- Features: demand 1, 24 and 168 hours ago, plus hour, weekday and month
+- Result: 1.39% average error (MAPE), about 2,729 MW
+- Baseline ("same hour as yesterday"): 3.07% error, so the model is more than twice as accurate
+- Limitation: this is a next-hour forecast, because it uses the previous hour's actual demand
+
+![Forecast](forecast_vs_actual.png)
